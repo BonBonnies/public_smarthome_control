@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Home Control</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: radial-gradient(circle at top, #111827 0%, #020617 45%, #000 100%);
+            --card: rgba(15, 23, 42, 0.55);
+            --glass: rgba(15, 23, 42, 0.2);
+            --border: rgba(255, 255, 255, 0.03);
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.08);
+            --success: #22c55e;
+            --danger: #ef4444;
+            --muted: rgba(226, 232, 240, 0.55);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            background: var(--bg);
+            color: #e2e8f0;
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .sidebar {
+            width: 220px;
+            border-right: 1px solid rgba(255,255,255,0.02);
+            background: rgba(2,6,23,0.25);
+            backdrop-filter: blur(14px);
+            padding: 1.25rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        .brand-pill {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #38bdf8 0%, #0f172a 100%);
+            display: grid;
+            place-items: center;
+            font-size: .55rem;
+        }
+        .nav-group { display: flex; flex-direction: column; gap: 0.35rem; }
+        .nav-item {
+            font-size: 0.74rem;
+            color: rgba(226,232,240,0.62);
+            padding: 0.45rem .55rem;
+            border-radius: .6rem;
+            cursor: pointer;
+        }
+        .nav-item.active, .nav-item:hover {
+            background: rgba(148,163,184,.1);
+            color: #fff;
+        }
+        .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: .85rem 1.15rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .03);
+            backdrop-filter: blur(12px);
+        }
+        .title-block h1 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+        .title-block p {
+            margin: .25rem 0 0;
+            font-size: .68rem;
+            color: var(--muted);
+        }
+        .status-pill {
+            font-size: .62rem;
+            padding: 0.35rem .6rem;
+            border-radius: 999px;
+            background: rgba(34,197,94,.12);
+            border: 1px solid rgba(34,197,94,.3);
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: 1.4fr 0.75fr;
+            gap: 1rem;
+            height: calc(100vh - 58px);
+            padding: 1rem 1.15rem 1.1rem;
+            overflow: hidden;
+        }
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            overflow: hidden;
+        }
+        .quick-actions {
+            display: flex;
+            gap: .55rem;
+            flex-wrap: wrap;
+        }
+        .scene-btn {
+            background: rgba(15,23,42,.2);
+            border: 1px solid rgba(148,163,184,.08);
+            border-radius: .7rem;
+            padding: .45rem .65rem .45rem .55rem;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .67rem;
+            cursor: pointer;
+            transition: transform .05s ease-out;
+        }
+        .scene-btn:hover { background: rgba(148,163,184,.12); }
+        .scene-icon {
+            width: 23px;
+            height: 23px;
+            border-radius: .55rem;
+            background: rgba(56,189,248,.13);
+            display: grid;
+            place-items: center;
+            font-size: .7rem;
+        }
+        .device-section {
+            flex: 1;
+            overflow-y: auto;
+        }
+        .section-title {
+            font-size: .7rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: .4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: .5rem;
+        }
+        .filters {
+            display: flex;
+            gap: .35rem;
+        }
+        .filter-pill {
+            background: rgba(15,23,42,.2);
+            border: 1px solid rgba(148,163,184,.05);
+            padding: .22rem .5rem;
+            border-radius: 999px;
+            font-size: .6rem;
+            cursor: pointer;
+            color: rgba(226,232,240,0.6);
+        }
+        .filter-pill.active {
+            background: rgba(56,189,248,.25);
+            border-color: rgba(56,189,248,.35);
+            color: #fff;
+        }
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: .7rem;
+        }
+        .device-card {
+            background: var(--card);
+            border: 1px solid rgba(148,163,184,.02);
+            border-radius: .85rem;
+            padding: .65rem .7rem .7rem;
+            backdrop-filter: blur(10px);
+            transition: transform .05s ease-out;
+        }
+        .device-card:hover { transform: translateY(-1px); }
+        .device-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: .25rem;
+            gap: .3rem;
+        }
+        .device-name { font-weight: 500; font-size: .78rem; }
+        .device-type {
+            font-size: .55rem;
+            background: rgba(148,163,184,.15);
+            border: 1px solid rgba(148,163,184,.2);
+            border-radius: 999px;
+            padding: .12rem .45rem;
+            text-transform: uppercase;
+        }
+        .device-status {
+            display: flex;
+            gap: .3rem;
+            align-items: center;
+            font-size: .65rem;
+            color: rgba(241,245,249,.85);
+            margin-bottom: .4rem;
+        }
+        .status-dot { width: 6px; height: 6px; border-radius: 999px; }
+        .actions {
+            display: flex;
+            gap: .4rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: none;
+            background: rgba(148,163,184,.12);
+            border: 1px solid rgba(148,163,184,.0);
+            border-radius: .5rem;
+            font-size: .62rem;
+            padding: .35rem .5rem;
+            color: #e2e8f0;
+            cursor: pointer;
+        }
+        .btn.primary {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+        }
+        .number-input {
+            width: 3.4rem;
+            background: rgba(15,23,42,.35);
+            border: 1px solid rgba(148,163,184,.28);
+            border-radius: .35rem;
+            color: #fff;
+            font-size: .6rem;
+            padding: .25rem .2rem;
+        }
+        /* thermostat look */
+        .thermo-dial {
+            background: radial-gradient(circle, rgba(56,189,248,0.14) 0%, rgba(15,23,42,0) 60%);
+            border-radius: .6rem;
+            padding: .25rem .35rem .4rem;
+            font-size: .62rem;
+        }
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+            overflow: hidden;
+        }
+        .panel {
+            background: var(--card);
+            border: 1px solid rgba(148,163,184,.04);
+            border-radius: .85rem;
+            padding: .75rem .8rem .75rem;
+            backdrop-filter: blur(10px);
+        }
+        .metric-big {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: .35rem;
+        }
+        .activity-list {
+            margin-top: .4rem;
+            max-height: 250px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: .55rem;
+        }
+        .activity-item {
+            display: flex;
+            gap: .5rem;
+            align-items: flex-start;
+        }
+        .activity-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: .7rem;
+            background: rgba(56,189,248,.15);
+            display: grid;
+            place-items: center;
+            font-size: .7rem;
+        }
+        .activity-body {
+            font-size: .63rem;
+            line-height: 1.2;
+        }
+        .activity-body small { color: rgba(226, 232, 240, .45); display: block; margin-top: .15rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: rgba(148,163,184,.25); border-radius: 999px; }
+
+        @media (max-width: 1024px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-pill">SH</div>
+        Smart Home
+    </div>
+    <div class="nav-group">
+        <div class="nav-item active">Dashboard</div>
+        <div class="nav-item">Rooms</div>
+        <div class="nav-item">Scenes</div>
+        <div class="nav-item">Energy</div>
+        <div class="nav-item">Events</div>
+    </div>
+</aside>
+<main class="main">
+    <header class="topbar">
+        <div class="title-block">
+            <h1>House overview</h1>
+            <p id="summary">Loading…</p>
+        </div>
+        <div id="ws-status" class="status-pill">connecting…</div>
+    </header>
+    <div class="layout">
+        <div class="left-col">
+            <div class="quick-actions">
+                <div class="scene-btn" onclick="sceneAllLights(false)">
+                    <div class="scene-icon">☾</div>
+                    <div>
+                        <div>All lights off</div>
+                        <small style="color:rgba(226,232,240,.35);font-size:.55rem">Rest mode</small>
+                    </div>
+                </div>
+                <div class="scene-btn" onclick="sceneAllLights(true)">
+                    <div class="scene-icon" style="background:rgba(250,204,21,.16)">☼</div>
+                    <div>
+                        <div>Lights on</div>
+                        <small style="color:rgba(226,232,240,.35);font-size:.55rem">Welcome home</small>
+                    </div>
+                </div>
+                <div class="scene-btn" onclick="sceneLockAll()">
+                    <div class="scene-icon" style="background:rgba(248,113,113,.13)">🔒</div>
+                    <div>
+                        <div>Secure doors</div>
+                        <small style="color:rgba(226,232,240,.35);font-size:.55rem">Leaving</small>
+                    </div>
+                </div>
+            </div>
+            <div class="device-section">
+                <div class="section-title">
+                    <span>Devices</span>
+                    <div class="filters" id="filters">
+                        <div class="filter-pill active" data-filter="all">All</div>
+                        <div class="filter-pill" data-filter="LIGHT">Lights</div>
+                        <div class="filter-pill" data-filter="THERMOSTAT">Climate</div>
+                        <div class="filter-pill" data-filter="DOOR_LOCK">Entry</div>
+                    </div>
+                </div>
+                <div class="device-grid" id="deviceGrid"></div>
+            </div>
+        </div>
+        <div class="right-col">
+            <div class="panel">
+                <div class="section-title" style="margin-bottom:.3rem">Energy snapshot</div>
+                <div style="display:flex; gap:.6rem; flex-wrap:wrap;">
+                    <div>
+                        <div style="font-size:.62rem; color:var(--muted)">Active devices</div>
+                        <div class="metric-big" id="metric-devices">0</div>
+                    </div>
+                    <div>
+                        <div style="font-size:.62rem; color:var(--muted)">Lights on</div>
+                        <div class="metric-big" id="metric-lights">0</div>
+                    </div>
+                    <div>
+                        <div style="font-size:.62rem; color:var(--muted)">Doors locked</div>
+                        <div class="metric-big" id="metric-doors">0</div>
+                    </div>
+                </div>
+                <p style="font-size:.6rem; color:rgba(226,232,240,.4); margin-top:.5rem;">
+                    Estimated load is a mock value for demo purposes.
+                </p>
+            </div>
+            <div class="panel">
+                <div class="section-title" style="margin-bottom:.35rem">Activity</div>
+                <div class="activity-list" id="activity"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    let devices = {};
+    let activeFilter = 'all';
+
+    async function loadDevices() {
+        const res = await fetch('/api/devices');
+        const list = await res.json();
+        devices = {};
+        list.forEach(d => devices[d.id] = d);
+        renderDevices();
+        updateMetrics();
+        document.getElementById('summary').textContent = `${list.length} devices connected`;
+    }
+
+    function renderDevices() {
+        const grid = document.getElementById('deviceGrid');
+        grid.innerHTML = '';
+        Object.values(devices)
+            .filter(d => activeFilter === 'all' || d.type === activeFilter)
+            .forEach(d => grid.appendChild(createDeviceCard(d)));
+    }
+
+    function createDeviceCard(d) {
+        const card = document.createElement('div');
+        card.className = 'device-card';
+        card.id = 'card-' + d.id;
+
+        const statusColor = (d.type === 'LIGHT')
+            ? (d.on ? '#facc15' : 'rgba(148,163,184,.35)')
+            : (d.type === 'DOOR_LOCK'
+                ? (d.locked ? '#22c55e' : '#ef4444')
+                : (d.heatingOn ? '#ef4444' : 'rgba(148,163,184,.35)'));
+
+        card.innerHTML = `
+        <div class="device-top">
+          <div>
+            <div class="device-name">${d.name}</div>
+          </div>
+          <div class="device-type">${d.type}</div>
+        </div>
+        <div class="device-status">
+          <div class="status-dot" style="background:${statusColor}"></div>
+          <div>${describeDevice(d)}</div>
+        </div>
+        <div class="actions" id="actions-${d.id}"></div>
+      `;
+
+        const actions = card.querySelector('#actions-' + d.id);
+        if (d.type === 'LIGHT') {
+            const toggle = document.createElement('button');
+            toggle.className = 'btn primary';
+            toggle.textContent = d.on ? 'Turn off' : 'Turn on';
+            toggle.onclick = () => sendCommand(d.id, { on: !d.on }, `${d.name} ${!d.on ? 'on' : 'off'}`);
+            actions.appendChild(toggle);
+        } else if (d.type === 'THERMOSTAT') {
+            const wrap = document.createElement('div');
+            wrap.className = 'thermo-dial';
+            wrap.innerHTML = `Now ${d.currentTemp.toFixed(1)}°C`;
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.step = '0.5';
+            input.value = d.targetTemp;
+            input.className = 'number-input';
+            const btn = document.createElement('button');
+            btn.className = 'btn primary';
+            btn.textContent = 'Set';
+            btn.onclick = () => {
+                const val = parseFloat(input.value);
+                sendCommand(d.id, { targetTemp: val }, `${d.name} target → ${val}°C`);
+            };
+            actions.appendChild(wrap);
+            actions.appendChild(input);
+            actions.appendChild(btn);
+        } else if (d.type === 'DOOR_LOCK') {
+            const lockBtn = document.createElement('button');
+            lockBtn.className = 'btn primary';
+            lockBtn.textContent = d.locked ? 'Unlock' : 'Lock';
+            lockBtn.onclick = () => sendCommand(d.id, { locked: !d.locked }, `${d.name} ${!d.locked ? 'unlocked' : 'locked'}`);
+            actions.appendChild(lockBtn);
+        }
+
+        return card;
+    }
+
+    function describeDevice(d) {
+        if (d.type === 'LIGHT') {
+            return d.on ? `On • ${d.brightness ?? 100}%` : 'Off';
+        } else if (d.type === 'THERMOSTAT') {
+            return `Now ${d.currentTemp.toFixed(1)}°C • Target ${d.targetTemp.toFixed(1)}°C ${d.heatingOn ? '• Heating' : ''}`;
+        } else if (d.type === 'DOOR_LOCK') {
+            return d.locked ? 'Locked' : 'Unlocked';
+        }
+        return '';
+    }
+
+    async function sendCommand(id, payload, activityMsg) {
+        await fetch(`/api/devices/${id}/commands`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        addActivity(activityMsg);
+        loadDevices();
+    }
+
+    function updateMetrics() {
+        const list = Object.values(devices);
+        document.getElementById('metric-devices').textContent = list.length;
+        const lights = list.filter(d => d.type === 'LIGHT');
+        const lightsOn = lights.filter(l => l.on).length;
+        document.getElementById('metric-lights').textContent = `${lightsOn}/${lights.length || 1}`;
+        const doors = list.filter(d => d.type === 'DOOR_LOCK');
+        const locked = doors.filter(d => d.locked).length;
+        document.getElementById('metric-doors').textContent = `${locked}/${doors.length || 1}`;
+    }
+
+    // activity
+    function addActivity(text) {
+        const list = document.getElementById('activity');
+        const item = document.createElement('div');
+        item.className = 'activity-item';
+        const now = new Date();
+        const time = now.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+        item.innerHTML = `
+        <div class="activity-dot">●</div>
+        <div class="activity-body">
+          ${text}
+          <small>${time}</small>
+        </div>
+      `;
+        list.prepend(item);
+    }
+
+    // scenes
+    function sceneAllLights(on) {
+        const all = Object.values(devices).filter(d => d.type === 'LIGHT');
+        all.forEach(d => sendCommand(d.id, { on }, `Scene: ${on ? 'lights on' : 'all lights off'}`));
+    }
+    function sceneLockAll() {
+        const all = Object.values(devices).filter(d => d.type === 'DOOR_LOCK');
+        all.forEach(d => sendCommand(d.id, { locked: true }, `Scene: doors locked`));
+    }
+
+    // filters
+    document.getElementById('filters').addEventListener('click', e => {
+        if (e.target.classList.contains('filter-pill')) {
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            e.target.classList.add('active');
+            activeFilter = e.target.dataset.filter;
+            renderDevices();
+        }
+    });
+
+    // websocket
+    function connectWs() {
+        const socket = new SockJS('/ws');
+        const stomp = Stomp.over(socket);
+        stomp.debug = null;
+        stomp.connect({}, () => {
+            const wsEl = document.getElementById('ws-status');
+            wsEl.textContent = 'live updates';
+            wsEl.style.background = 'rgba(34,197,94,.12)';
+            stomp.subscribe('/topic/devices', msg => {
+                const d = JSON.parse(msg.body);
+                devices[d.id] = d;
+                renderDevices();
+                updateMetrics();
+                addActivity(`Device ${d.name} updated`);
+            });
+        }, () => {
+            const wsEl = document.getElementById('ws-status');
+            wsEl.textContent = 'reconnecting…';
+            wsEl.style.background = 'rgba(248,113,113,.15)';
+            setTimeout(connectWs, 5000);
+        });
+    }
+
+    loadDevices();
+    connectWs();
+</script>
+</body>
+</html>
