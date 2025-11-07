@@ -28,7 +28,6 @@ public class DeviceSimulator {
         this.hardware = hardware;
     }
 
-    // tick every 2s to process commands
     @Scheduled(fixedRate = 2000)
     public void processCommands() {
         for (DeviceCommand cmd : commandService.getPending()) {
@@ -55,27 +54,31 @@ public class DeviceSimulator {
 
         Map<String, Object> body = cmd.getPayload();
 
-        if (d instanceof LightDevice light) {
-            if (body.containsKey("on")) {
-                light.setOn((Boolean) body.get("on"));
+        switch (d) {
+            case LightDevice light -> {
+                if (body.containsKey("on")) {
+                    light.setOn((Boolean) body.get("on"));
+                }
+                if (body.containsKey("brightness")) {
+                    light.setBrightness((Integer) body.get("brightness"));
+                }
             }
-            if (body.containsKey("brightness")) {
-                light.setBrightness((Integer) body.get("brightness"));
+            case ThermostatDevice thermo -> {
+                if (body.containsKey("targetTemp")) {
+                    Number n = (Number) body.get("targetTemp");
+                    thermo.setTargetTemp(n.doubleValue());
+                }
             }
-        } else if (d instanceof ThermostatDevice thermo) {
-            if (body.containsKey("targetTemp")) {
-                Number n = (Number) body.get("targetTemp");
-                thermo.setTargetTemp(n.doubleValue());
+            case DoorLockDevice door -> {
+                if (body.containsKey("locked")) {
+                    door.setLocked((Boolean) body.get("locked"));
+                }
             }
-        } else if (d instanceof DoorLockDevice door) {
-            if (body.containsKey("locked")) {
-                door.setLocked((Boolean) body.get("locked"));
-            }
+            default -> { }
         }
 
-        // notify UI
+        // persist + push to UI
+        deviceService.save(d);
         eventPublisher.publishDeviceUpdate(d);
     }
-
-    // keep your existing thermostat drift here too (another @Scheduled or same one)
 }

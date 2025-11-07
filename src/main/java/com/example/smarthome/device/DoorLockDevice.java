@@ -11,7 +11,7 @@ public class DoorLockDevice extends Device {
 
     private boolean locked = true;
 
-    public DoorLockDevice(String id, String name) {
-        super(id, name);
+    public DoorLockDevice(String id, String name, String room) {
+        super(id, name, room);
     }
 }

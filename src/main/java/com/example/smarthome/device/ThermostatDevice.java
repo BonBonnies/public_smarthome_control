@@ -13,7 +13,7 @@ public class ThermostatDevice extends Device {
     private double targetTemp = 22.0;
     private boolean heatingOn = false;
 
-    public ThermostatDevice(String id, String name) {
-        super(id, name);
+    public ThermostatDevice(String id, String name, String room) {
+        super(id, name, room);
     }
 }

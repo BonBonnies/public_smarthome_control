@@ -11,15 +11,13 @@
         :root {
             --bg: radial-gradient(circle at top, #111827 0%, #020617 45%, #000 100%);
             --card: rgba(15, 23, 42, 0.55);
-            --glass: rgba(15, 23, 42, 0.2);
-            --border: rgba(255, 255, 255, 0.03);
-            --accent: #38bdf8;
-            --accent-soft: rgba(56, 189, 248, 0.08);
-            --success: #22c55e;
-            --danger: #ef4444;
+            --surface: rgba(15,23,42,.45);
             --muted: rgba(226, 232, 240, 0.55);
+            --accent: #38bdf8;
         }
+
         * { box-sizing: border-box; }
+
         body {
             margin: 0;
             height: 100vh;
@@ -28,6 +26,8 @@
             color: #e2e8f0;
             font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
+
+        /* ========== SIDEBAR ========== */
         .sidebar {
             width: 220px;
             border-right: 1px solid rgba(255,255,255,0.02);
@@ -41,31 +41,80 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: .55rem;
+            gap: .7rem;
             font-weight: 600;
             font-size: 1.05rem;
         }
-        .brand-pill {
-            width: 24px;
-            height: 24px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, #38bdf8 0%, #0f172a 100%);
+        .brand-badge {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            border-radius: 12px;
+            background: rgba(15,23,42,.15);
             display: grid;
             place-items: center;
-            font-size: .55rem;
         }
-        .nav-group { display: flex; flex-direction: column; gap: 0.35rem; }
+        .brand-badge::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 12px;
+            background:
+                    linear-gradient(180deg, rgba(224, 242, 254, 0.7), rgba(59, 130, 246, 0.25) 60%) border-box,
+                    #000 content-box;
+            -webkit-background-clip: content-box, border-box;
+            background-clip: content-box, border-box;
+            opacity: .6;
+            pointer-events: none;
+        }
+        .brand-glyph {
+            width: 20px;
+            height: 20px;
+            stroke: #e6f6ff;
+            stroke-width: 1.8;
+            fill: none;
+            opacity: .95;
+        }
+        .brand-text { line-height: 1.05; }
+        .brand-title .accent {
+            background: linear-gradient(90deg, #8be9ff, #3abff8 35%, #60a5fa 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .brand-sub {
+            font-size: .58rem;
+            color: rgba(226,232,240,.38);
+            margin-top: .12rem;
+        }
+        .sidebar-divider {
+            height:1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0), rgba(148,163,184,.12), rgba(255,255,255,0));
+        }
+        .nav-group { display: flex; flex-direction: column; gap: .35rem; }
         .nav-item {
             font-size: 0.74rem;
             color: rgba(226,232,240,0.62);
             padding: 0.45rem .55rem;
             border-radius: .6rem;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+        .nav-item svg {
+            width: 15px; height: 15px;
+            stroke: rgba(226,232,240,0.5);
         }
         .nav-item.active, .nav-item:hover {
             background: rgba(148,163,184,.1);
             color: #fff;
         }
+        .nav-item.active svg, .nav-item:hover svg {
+            stroke: #fff;
+        }
+
+        /* ========== MAIN / TOPBAR ========== */
         .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
         .topbar {
             display: flex;
@@ -75,15 +124,8 @@
             border-bottom: 1px solid rgba(255, 255, 255, .03);
             backdrop-filter: blur(12px);
         }
-        .title-block h1 {
-            margin: 0;
-            font-size: 1.05rem;
-        }
-        .title-block p {
-            margin: .25rem 0 0;
-            font-size: .68rem;
-            color: var(--muted);
-        }
+        .title-block h1 { margin: 0; font-size: 1.02rem; }
+        .title-block p { margin: .25rem 0 0; font-size: .68rem; color: var(--muted); }
         .status-pill {
             font-size: .62rem;
             padding: 0.35rem .6rem;
@@ -91,6 +133,8 @@
             background: rgba(34,197,94,.12);
             border: 1px solid rgba(34,197,94,.3);
         }
+
+        /* ========== LAYOUT ========== */
         .layout {
             display: grid;
             grid-template-columns: 1.4fr 0.75fr;
@@ -99,43 +143,10 @@
             padding: 1rem 1.15rem 1.1rem;
             overflow: hidden;
         }
-        .left-col {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            overflow: hidden;
-        }
-        .quick-actions {
-            display: flex;
-            gap: .55rem;
-            flex-wrap: wrap;
-        }
-        .scene-btn {
-            background: rgba(15,23,42,.2);
-            border: 1px solid rgba(148,163,184,.08);
-            border-radius: .7rem;
-            padding: .45rem .65rem .45rem .55rem;
-            display: flex;
-            align-items: center;
-            gap: .4rem;
-            font-size: .67rem;
-            cursor: pointer;
-            transition: transform .05s ease-out;
-        }
-        .scene-btn:hover { background: rgba(148,163,184,.12); }
-        .scene-icon {
-            width: 23px;
-            height: 23px;
-            border-radius: .55rem;
-            background: rgba(56,189,248,.13);
-            display: grid;
-            place-items: center;
-            font-size: .7rem;
-        }
-        .device-section {
-            flex: 1;
-            overflow-y: auto;
-        }
+        .left-col { display: flex; flex-direction: column; gap: 0.75rem; overflow: hidden; }
+        .right-col { display: flex; flex-direction: column; gap: .75rem; overflow: hidden; }
+
+        /* ========== REUSABLE ========== */
         .section-title {
             font-size: .7rem;
             color: var(--muted);
@@ -147,10 +158,50 @@
             align-items: center;
             gap: .5rem;
         }
-        .filters {
-            display: flex;
-            gap: .35rem;
+        .btn {
+            border: none;
+            background: rgba(148,163,184,.12);
+            border-radius: .5rem;
+            font-size: .62rem;
+            padding: .35rem .5rem;
+            color: #e2e8f0;
+            cursor: pointer;
         }
+        .btn.primary {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+        }
+        .add-btn {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            font-size: .6rem;
+            padding: .25rem .55rem;
+            border-radius: .55rem;
+            cursor: pointer;
+        }
+
+        /* ========== QUICK SCENES (top) ========== */
+        .quick-actions { display: flex; gap: .55rem; flex-wrap: wrap; }
+        .scene-btn {
+            background: radial-gradient(circle at top, rgba(15,23,42,.5), rgba(15,23,42,.15));
+            border: 1px solid rgba(148,163,184,.08);
+            border-radius: .7rem;
+            padding: .45rem .65rem .45rem .55rem;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .67rem;
+            cursor: pointer;
+        }
+        .icon-square {
+            width: 23px; height: 23px; border-radius: .55rem;
+            background: rgba(56,189,248,.13);
+            display: grid; place-items: center;
+            font-size: .7rem;
+        }
+
+        /* ========== DEVICE LIST ========== */
+        .device-section { flex: 1; overflow-y: auto; }
+        .filters { display: flex; gap: .35rem; }
         .filter-pill {
             background: rgba(15,23,42,.2);
             border: 1px solid rgba(148,163,184,.05);
@@ -170,15 +221,7 @@
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: .7rem;
         }
-        .device-card {
-            background: var(--card);
-            border: 1px solid rgba(148,163,184,.02);
-            border-radius: .85rem;
-            padding: .65rem .7rem .7rem;
-            backdrop-filter: blur(10px);
-            transition: transform .05s ease-out;
-        }
-        .device-card:hover { transform: translateY(-1px); }
+
         .device-top {
             display: flex;
             justify-content: space-between;
@@ -196,65 +239,19 @@
             text-transform: uppercase;
         }
         .device-status {
-            display: flex;
-            gap: .3rem;
-            align-items: center;
-            font-size: .65rem;
-            color: rgba(241,245,249,.85);
-            margin-bottom: .4rem;
+            display: flex; gap: .3rem; align-items: center;
+            font-size: .65rem; margin-bottom: .4rem;
         }
         .status-dot { width: 6px; height: 6px; border-radius: 999px; }
-        .actions {
-            display: flex;
-            gap: .4rem;
-            flex-wrap: wrap;
-        }
-        .btn {
-            border: none;
-            background: rgba(148,163,184,.12);
-            border: 1px solid rgba(148,163,184,.0);
-            border-radius: .5rem;
-            font-size: .62rem;
-            padding: .35rem .5rem;
-            color: #e2e8f0;
-            cursor: pointer;
-        }
-        .btn.primary {
-            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-        }
-        .number-input {
-            width: 3.4rem;
-            background: rgba(15,23,42,.35);
-            border: 1px solid rgba(148,163,184,.28);
-            border-radius: .35rem;
-            color: #fff;
-            font-size: .6rem;
-            padding: .25rem .2rem;
-        }
-        /* thermostat look */
-        .thermo-dial {
-            background: radial-gradient(circle, rgba(56,189,248,0.14) 0%, rgba(15,23,42,0) 60%);
-            border-radius: .6rem;
-            padding: .25rem .35rem .4rem;
-            font-size: .62rem;
-        }
-        .right-col {
-            display: flex;
-            flex-direction: column;
-            gap: .75rem;
-            overflow: hidden;
-        }
+        .actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+        /* ========== RIGHT PANELS ========== */
         .panel {
             background: var(--card);
             border: 1px solid rgba(148,163,184,.04);
             border-radius: .85rem;
             padding: .75rem .8rem .75rem;
             backdrop-filter: blur(10px);
-        }
-        .metric-big {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-top: .35rem;
         }
         .activity-list {
             margin-top: .4rem;
@@ -264,111 +261,256 @@
             flex-direction: column;
             gap: .55rem;
         }
-        .activity-item {
-            display: flex;
-            gap: .5rem;
-            align-items: flex-start;
-        }
+
         .activity-dot {
+            width: 26px; height: 26px; border-radius: .7rem;
+            background: rgba(56,189,248,.15);
+            display: grid; place-items: center;
+            font-size: .7rem;
+        }
+        .activity-body { font-size: .63rem; }
+
+        /* ========== MODAL ========== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+        .modal {
+            background: #0f172a;
+            border: 1px solid rgba(148,163,184,.12);
+            border-radius: .8rem;
+            width: min(360px, 92vw);
+            padding: 1rem 1.1rem 1.2rem;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: .25rem;
+            margin-bottom: .6rem;
+        }
+        .field label {
+            font-size: .65rem;
+            color: rgba(226,232,240,.8);
+        }
+        .field input, .field select {
+            background: rgba(15,23,42,.35);
+            border: 1px solid rgba(148,163,184,.25);
+            border-radius: .5rem;
+            padding: .38rem .45rem;
+            color: #fff;
+            font-size: .65rem;
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: .4rem;
+            margin-top: .3rem;
+        }
+
+        /* ========== ROOMS VIEW ========== */
+
+        .badge {
+            background: rgba(148,163,184,.1);
+            border: 1px solid rgba(148,163,184,.05);
+            border-radius: 999px;
+            font-size: .55rem;
+            padding: .15rem .5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .25rem;
+        }
+
+        /* ========== SCENES VIEW ========== */
+        .scene-icon {
+            width: 30px; height: 30px;
+            border-radius: .7rem;
+            background: radial-gradient(circle at top, rgba(56,189,248,.35), rgba(15,23,42,0));
+            display:grid; place-items:center;
+        }
+        .scene-meta { font-size:.6rem; color:rgba(226,232,240,.45); }
+
+        /* ========== ENERGY VIEW ========== */
+        .energy-bar {
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(56,189,248,.85), rgba(14,165,233,0));
+            margin-top:.2rem;
+        }
+
+        /* ========== EVENTS VIEW ========== */
+        .event-dot {
             width: 26px;
             height: 26px;
             border-radius: .7rem;
-            background: rgba(56,189,248,.15);
+            background: rgba(15,23,42,.3);
             display: grid;
             place-items: center;
-            font-size: .7rem;
         }
-        .activity-body {
-            font-size: .63rem;
-            line-height: 1.2;
+        .event-dot svg {
+            width: 16px; height: 16px;
+            stroke: rgba(226,232,240,.7);
         }
-        .activity-body small { color: rgba(226, 232, 240, .45); display: block; margin-top: .15rem; }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-thumb { background: rgba(148,163,184,.25); border-radius: 999px; }
 
+        /* ========== RESPONSIVE ========== */
         @media (max-width: 1024px) {
-            .layout { grid-template-columns: 1fr; }
+            .layout { grid-template-columns: 1fr; height: auto; }
             .sidebar { display: none; }
         }
     </style>
+
     <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
 </head>
 <body>
 <aside class="sidebar">
     <div class="brand">
-        <div class="brand-pill">SH</div>
-        Smart Home
+        <div class="brand-badge">
+            <svg class="brand-glyph" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 9.2a12 12 0 0 1 15 0"></path>
+                <path d="M7.8 12.3a7.5 7.5 0 0 1 8.4 0"></path>
+                <path d="M12 17h.01"></path>
+            </svg>
+        </div>
+        <div class="brand-text">
+            <div class="brand-title">Smart <span class="accent">Home</span></div>
+            <div class="brand-sub">Home IoT simulator</div>
+        </div>
     </div>
-    <div class="nav-group">
-        <div class="nav-item active">Dashboard</div>
-        <div class="nav-item">Rooms</div>
-        <div class="nav-item">Scenes</div>
-        <div class="nav-item">Energy</div>
-        <div class="nav-item">Events</div>
+    <div class="sidebar-divider"></div>
+
+    <div class="nav-group" id="sidebar-nav">
+        <div class="nav-item active" data-view="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5 12 4l9 6.5"></path>
+                <path d="M5 12v7h5v-4h4v4h5v-7"></path>
+            </svg>
+            Dashboard
+        </div>
+        <div class="nav-item" data-view="rooms">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="4" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            Rooms
+        </div>
+        <div class="nav-item" data-view="scenes">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="8" r="3"></circle>
+                <circle cx="16" cy="8" r="3"></circle>
+                <circle cx="8" cy="16" r="3"></circle>
+                <path d="m12 12 2 2 4-4"></path>
+            </svg>
+            Scenes
+        </div>
+        <div class="nav-item" data-view="energy">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m13 2-2 9 3 .5-2 10"></path>
+            </svg>
+            Energy
+        </div>
+        <div class="nav-item" data-view="events">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 2v4"></path>
+                <path d="M16 2v4"></path>
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M3 11h18"></path>
+            </svg>
+            Events
+        </div>
     </div>
 </aside>
+
 <main class="main">
     <header class="topbar">
         <div class="title-block">
-            <h1>House overview</h1>
+            <h1 id="title">House overview</h1>
             <p id="summary">Loading…</p>
         </div>
         <div id="ws-status" class="status-pill">connecting…</div>
     </header>
-    <div class="layout">
+
+    <!-- DASHBOARD VIEW -->
+    <div id="view-dashboard" class="layout">
         <div class="left-col">
             <div class="quick-actions">
                 <div class="scene-btn" onclick="sceneAllLights(false)">
-                    <div class="scene-icon">☾</div>
+                    <div class="icon-square">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="#e2e8f0" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </div>
                     <div>
                         <div>All lights off</div>
                         <small style="color:rgba(226,232,240,.35);font-size:.55rem">Rest mode</small>
                     </div>
                 </div>
                 <div class="scene-btn" onclick="sceneAllLights(true)">
-                    <div class="scene-icon" style="background:rgba(250,204,21,.16)">☼</div>
+                    <div class="icon-square" style="background:rgba(250,204,21,.16)">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="#fde68a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.364 6.364-1.414-1.414M8.05 8.05 6.636 6.636m10.728 0-1.414 1.414M8.05 15.95l-1.414 1.414"></path>
+                        </svg>
+                    </div>
                     <div>
                         <div>Lights on</div>
                         <small style="color:rgba(226,232,240,.35);font-size:.55rem">Welcome home</small>
                     </div>
                 </div>
                 <div class="scene-btn" onclick="sceneLockAll()">
-                    <div class="scene-icon" style="background:rgba(248,113,113,.13)">🔒</div>
+                    <div class="icon-square" style="background:rgba(248,113,113,.13)">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="#fecaca" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
                     <div>
                         <div>Secure doors</div>
                         <small style="color:rgba(226,232,240,.35);font-size:.55rem">Leaving</small>
                     </div>
                 </div>
             </div>
+
             <div class="device-section">
                 <div class="section-title">
-                    <span>Devices</span>
+                    <div style="display:flex; gap:.5rem; align-items:center;">
+                        <span>Devices</span>
+                        <button class="add-btn" onclick="openAddModal()">+ Add device</button>
+                    </div>
                     <div class="filters" id="filters">
-                        <div class="filter-pill active" data-filter="all">All</div>
-                        <div class="filter-pill" data-filter="LIGHT">Lights</div>
-                        <div class="filter-pill" data-filter="THERMOSTAT">Climate</div>
-                        <div class="filter-pill" data-filter="DOOR_LOCK">Entry</div>
+                        <div class="filter-pill active" data-filter="all">ALL</div>
+                        <div class="filter-pill" data-filter="LIGHT">LIGHTS</div>
+                        <div class="filter-pill" data-filter="THERMOSTAT">CLIMATE</div>
+                        <div class="filter-pill" data-filter="DOOR_LOCK">ENTRY</div>
                     </div>
                 </div>
                 <div class="device-grid" id="deviceGrid"></div>
             </div>
         </div>
+
         <div class="right-col">
             <div class="panel">
-                <div class="section-title" style="margin-bottom:.3rem">Energy snapshot</div>
+                <div class="section-title" style="margin-bottom:.3rem">
+                    <span>Energy snapshot</span>
+                </div>
                 <div style="display:flex; gap:.6rem; flex-wrap:wrap;">
                     <div>
                         <div style="font-size:.62rem; color:var(--muted)">Active devices</div>
-                        <div class="metric-big" id="metric-devices">0</div>
+                        <div style="font-size:1.2rem; font-weight:600" id="metric-devices">0</div>
                     </div>
                     <div>
                         <div style="font-size:.62rem; color:var(--muted)">Lights on</div>
-                        <div class="metric-big" id="metric-lights">0</div>
+                        <div style="font-size:1.2rem; font-weight:600" id="metric-lights">0/0</div>
                     </div>
                     <div>
                         <div style="font-size:.62rem; color:var(--muted)">Doors locked</div>
-                        <div class="metric-big" id="metric-doors">0</div>
+                        <div style="font-size:1.2rem; font-weight:600" id="metric-doors">0/0</div>
                     </div>
                 </div>
                 <p style="font-size:.6rem; color:rgba(226,232,240,.4); margin-top:.5rem;">
@@ -376,16 +518,129 @@
                 </p>
             </div>
             <div class="panel">
-                <div class="section-title" style="margin-bottom:.35rem">Activity</div>
+                <div class="section-title" style="margin-bottom:.35rem">
+                    <span>Activity</span>
+                </div>
                 <div class="activity-list" id="activity"></div>
             </div>
         </div>
     </div>
+
+    <!-- ROOMS VIEW -->
+    <div id="view-rooms" style="display:none; padding:1rem 1.15rem 1.1rem;">
+        <div class="section-title">
+            <span>Rooms overview</span>
+            <span style="font-size:.6rem; color:rgba(226,232,240,.35);">Based on device.room</span>
+        </div>
+        <div id="rooms-container" style="display:grid; gap:.7rem;"></div>
+    </div>
+
+    <!-- SCENES VIEW -->
+    <div id="view-scenes" style="display:none; padding:1rem 1.15rem 1.1rem;">
+        <div class="section-title">
+            <span>Scenes</span>
+            <span style="font-size:.6rem; color:rgba(226,232,240,.35);">Quick automations</span>
+        </div>
+        <div id="scenes-list" style="display:grid; gap:.55rem;"></div>
+    </div>
+
+    <!-- ENERGY VIEW -->
+    <div id="view-energy" style="display:none; padding:1rem 1.15rem 1.1rem;">
+        <div class="section-title">
+            <span>Energy</span>
+            <span style="font-size:.6rem; color:rgba(226,232,240,.35);">Estimated</span>
+        </div>
+        <div id="energy-summary" style="display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:.6rem;"></div>
+        <div id="energy-table" style="background:rgba(15,23,42,.25); border:1px solid rgba(148,163,184,.03); border-radius:.6rem; overflow:hidden;"></div>
+    </div>
+
+    <!-- EVENTS VIEW -->
+    <div id="view-events" style="display:none; padding:1rem 1.15rem 1.1rem;">
+        <div class="section-title">
+            <span>Events</span>
+            <button class="btn" onclick="loadActivity(true)">Refresh</button>
+        </div>
+        <div id="events-list" style="display:flex; flex-direction:column; gap:.45rem;"></div>
+    </div>
 </main>
 
+<!-- Add device modal -->
+<div id="addModal" class="modal-backdrop">
+    <div class="modal">
+        <h2 style="font-size:.85rem; margin-bottom:.5rem;">Add device</h2>
+        <div class="field">
+            <label for="add-id">Device ID</label>
+            <input id="add-id" placeholder="kitchen-light">
+        </div>
+        <div class="field">
+            <label for="add-name">Name</label>
+            <input id="add-name" placeholder="Kitchen Light">
+        </div>
+        <div class="field">
+            <label for="add-type">Type</label>
+            <select id="add-type">
+                <option value="LIGHT">Light</option>
+                <option value="THERMOSTAT">Thermostat</option>
+                <option value="DOOR_LOCK">Door lock</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="add-room">Room</label>
+            <input id="add-room" placeholder="Living Room">
+        </div>
+        <div class="modal-actions">
+            <button class="btn" onclick="closeAddModal()">Cancel</button>
+            <button class="btn primary" onclick="submitAddDevice()">Create</button>
+        </div>
+    </div>
+</div>
+
 <script>
+    // shared state
     let devices = {};
     let activeFilter = 'all';
+
+    const SCENES = [
+        {
+            id: 'good-night',
+            name: 'Good night',
+            description: 'Turn off all lights, lock doors.',
+            run: () => {
+                Object.values(devices)
+                    .filter(d => d.type === 'LIGHT')
+                    .forEach(d => sendCommand(d.id, { on: false }, 'Scene: good night'));
+                Object.values(devices)
+                    .filter(d => d.type === 'DOOR_LOCK')
+                    .forEach(d => sendCommand(d.id, { locked: true }, 'Scene: good night'));
+            }
+        },
+        {
+            id: 'welcome-home',
+            name: 'Welcome home',
+            description: 'Turn on common lights, unlock entry.',
+            run: () => {
+                Object.values(devices)
+                    .filter(d => d.type === 'LIGHT' && (!d.room || d.room === 'Living Room' || d.room === 'Hallway'))
+                    .forEach(d => sendCommand(d.id, { on: true }, 'Scene: welcome home'));
+                Object.values(devices)
+                    .filter(d => d.type === 'DOOR_LOCK')
+                    .forEach(d => sendCommand(d.id, { locked: false }, 'Scene: welcome home'));
+            }
+        },
+        {
+            id: 'eco',
+            name: 'Eco mode',
+            description: 'Lower thermostats by 1°C.',
+            run: () => {
+                Object.values(devices)
+                    .filter(d => d.type === 'THERMOSTAT')
+                    .forEach(d => {
+                        const newTarget = (d.targetTemp ?? d.currentTemp ?? 22) - 1;
+                        sendCommand(d.id, { targetTemp: newTarget }, 'Scene: eco mode');
+                    });
+            }
+        }
+    ];
 
     async function loadDevices() {
         const res = await fetch('/api/devices');
@@ -395,6 +650,56 @@
         renderDevices();
         updateMetrics();
         document.getElementById('summary').textContent = `${list.length} devices connected`;
+        loadActivity();
+        renderEnergy();
+    }
+
+    async function loadActivity(forEvents = false) {
+        try {
+            const res = await fetch('/api/activity');
+            if (!res.ok) return;
+            const acts = await res.json();
+
+            const activityEl = document.getElementById('activity');
+            activityEl.innerHTML = '';
+            acts.forEach(a => {
+                const t = new Date(a.at).toLocaleTimeString([], {hour:'2-digit', minute: '2-digit'});
+                const div = document.createElement('div');
+                div.className = 'activity-item';
+                div.innerHTML = `
+          <div class="activity-dot">●</div>
+          <div class="activity-body">
+            ${a.message}
+            <small style="display:block; color:rgba(226,232,240,.35)">${t}</small>
+          </div>
+        `;
+                activityEl.appendChild(div);
+            });
+
+            if (forEvents || document.getElementById('view-events').style.display !== 'none') {
+                const eventsEl = document.getElementById('events-list');
+                eventsEl.innerHTML = '';
+                acts.forEach(a => {
+                    const t = new Date(a.at).toLocaleString();
+                    const row = document.createElement('div');
+                    row.className = 'event-row';
+                    row.innerHTML = `
+            <div class="event-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <div style="font-size:.68rem;">${a.message}</div>
+              <div style="font-size:.55rem; color:rgba(226,232,240,.35);">${t}</div>
+            </div>
+          `;
+                    eventsEl.appendChild(row);
+                });
+            }
+        } catch (e) {
+            // ignore for now
+        }
     }
 
     function renderDevices() {
@@ -410,123 +715,130 @@
         card.className = 'device-card';
         card.id = 'card-' + d.id;
 
-        const statusColor = (d.type === 'LIGHT')
-            ? (d.on ? '#facc15' : 'rgba(148,163,184,.35)')
-            : (d.type === 'DOOR_LOCK'
-                ? (d.locked ? '#22c55e' : '#ef4444')
-                : (d.heatingOn ? '#ef4444' : 'rgba(148,163,184,.35)'));
+        const statusColor =
+            d.type === 'LIGHT'
+                ? (d.on ? '#facc15' : 'rgba(148,163,184,.35)')
+                : d.type === 'DOOR_LOCK'
+                    ? (d.locked ? '#22c55e' : '#ef4444')
+                    : (d.heatingOn ? '#ef4444' : 'rgba(148,163,184,.35)');
 
         card.innerHTML = `
-        <div class="device-top">
-          <div>
-            <div class="device-name">${d.name}</div>
-          </div>
-          <div class="device-type">${d.type}</div>
+      <div class="device-top">
+        <div>
+          <div class="device-name">${d.name}</div>
+          <div style="font-size:.55rem; color:rgba(226,232,240,.3);">${d.room || ''}</div>
         </div>
-        <div class="device-status">
-          <div class="status-dot" style="background:${statusColor}"></div>
-          <div>${describeDevice(d)}</div>
-        </div>
-        <div class="actions" id="actions-${d.id}"></div>
-      `;
+        <div class="device-type">${d.type}</div>
+      </div>
+      <div class="device-status">
+        <div class="status-dot" style="background:${statusColor}"></div>
+        <div>${describeDevice(d)}</div>
+      </div>
+      <div class="actions" id="actions-${d.id}"></div>
+    `;
 
         const actions = card.querySelector('#actions-' + d.id);
+
         if (d.type === 'LIGHT') {
-            const toggle = document.createElement('button');
-            toggle.className = 'btn primary';
-            toggle.textContent = d.on ? 'Turn off' : 'Turn on';
-            toggle.onclick = () => sendCommand(d.id, { on: !d.on }, `${d.name} ${!d.on ? 'on' : 'off'}`);
-            actions.appendChild(toggle);
+            const btn = document.createElement('button');
+            btn.className = 'btn primary';
+            btn.textContent = d.on ? 'Turn off' : 'Turn on';
+            btn.onclick = () => sendCommand(d.id, { on: !d.on }, `${d.name} ${!d.on ? 'on' : 'off'}`);
+            actions.appendChild(btn);
         } else if (d.type === 'THERMOSTAT') {
-            const wrap = document.createElement('div');
-            wrap.className = 'thermo-dial';
-            wrap.innerHTML = `Now ${d.currentTemp.toFixed(1)}°C`;
             const input = document.createElement('input');
             input.type = 'number';
             input.step = '0.5';
-            input.value = d.targetTemp;
+            input.value = d.targetTemp ?? d.currentTemp ?? 22;
             input.className = 'number-input';
+            input.id = 'target-' + d.id;
+
             const btn = document.createElement('button');
             btn.className = 'btn primary';
             btn.textContent = 'Set';
             btn.onclick = () => {
-                const val = parseFloat(input.value);
+                const val = parseFloat(document.getElementById('target-' + d.id).value);
                 sendCommand(d.id, { targetTemp: val }, `${d.name} target → ${val}°C`);
             };
-            actions.appendChild(wrap);
             actions.appendChild(input);
             actions.appendChild(btn);
         } else if (d.type === 'DOOR_LOCK') {
-            const lockBtn = document.createElement('button');
-            lockBtn.className = 'btn primary';
-            lockBtn.textContent = d.locked ? 'Unlock' : 'Lock';
-            lockBtn.onclick = () => sendCommand(d.id, { locked: !d.locked }, `${d.name} ${!d.locked ? 'unlocked' : 'locked'}`);
-            actions.appendChild(lockBtn);
+            const btn = document.createElement('button');
+            btn.className = 'btn primary';
+            btn.textContent = d.locked ? 'Unlock' : 'Lock';
+            btn.onclick = () => sendCommand(d.id, { locked: !d.locked }, `${d.name} ${!d.locked ? 'unlocked' : 'locked'}`);
+            actions.appendChild(btn);
         }
 
+        const del = document.createElement('button');
+        del.className = 'btn';
+        del.style.background = 'rgba(248,113,113,0.14)';
+        del.style.border = '1px solid rgba(248,113,113,0.3)';
+        del.textContent = 'Delete';
+        del.onclick = () => deleteDevice(d.id, d.name);
+        actions.appendChild(del);
+
         return card;
+    }
+
+    async function deleteDevice(id, name) {
+        if (!confirm(`Delete device "${name}"?`)) return;
+        const resp = await fetch(`/api/devices/${id}`, { method: 'DELETE' });
+        if (!resp.ok && resp.status !== 204) {
+            alert('Could not delete device.');
+            return;
+        }
+        delete devices[id];
+        renderDevices();
+        updateMetrics();
+        loadActivity();
+        renderEnergy();
+        if (document.getElementById('view-rooms').style.display !== 'none') {
+            renderRooms();
+        }
     }
 
     function describeDevice(d) {
         if (d.type === 'LIGHT') {
             return d.on ? `On • ${d.brightness ?? 100}%` : 'Off';
         } else if (d.type === 'THERMOSTAT') {
-            return `Now ${d.currentTemp.toFixed(1)}°C • Target ${d.targetTemp.toFixed(1)}°C ${d.heatingOn ? '• Heating' : ''}`;
+            const now = d.currentTemp != null ? d.currentTemp.toFixed(1) : '—';
+            const target = d.targetTemp != null ? d.targetTemp.toFixed(1) : '—';
+            return `Now ${now}°C • Target ${target}°C ${d.heatingOn ? '• Heating' : ''}`;
         } else if (d.type === 'DOOR_LOCK') {
             return d.locked ? 'Locked' : 'Unlocked';
         }
         return '';
     }
 
-    async function sendCommand(id, payload, activityMsg) {
+    async function sendCommand(id, payload, activityText) {
         await fetch(`/api/devices/${id}/commands`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         });
-        addActivity(activityMsg);
+        if (activityText) {
+            loadActivity();
+        }
         loadDevices();
     }
 
     function updateMetrics() {
         const list = Object.values(devices);
         document.getElementById('metric-devices').textContent = list.length;
+
         const lights = list.filter(d => d.type === 'LIGHT');
         const lightsOn = lights.filter(l => l.on).length;
-        document.getElementById('metric-lights').textContent = `${lightsOn}/${lights.length || 1}`;
+        document.getElementById('metric-lights').textContent =
+            lights.length ? `${lightsOn}/${lights.length}` : '0/0';
+
         const doors = list.filter(d => d.type === 'DOOR_LOCK');
         const locked = doors.filter(d => d.locked).length;
-        document.getElementById('metric-doors').textContent = `${locked}/${doors.length || 1}`;
+        document.getElementById('metric-doors').textContent =
+            doors.length ? `${locked}/${doors.length}` : '0/0';
     }
 
-    // activity
-    function addActivity(text) {
-        const list = document.getElementById('activity');
-        const item = document.createElement('div');
-        item.className = 'activity-item';
-        const now = new Date();
-        const time = now.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
-        item.innerHTML = `
-        <div class="activity-dot">●</div>
-        <div class="activity-body">
-          ${text}
-          <small>${time}</small>
-        </div>
-      `;
-        list.prepend(item);
-    }
-
-    // scenes
-    function sceneAllLights(on) {
-        const all = Object.values(devices).filter(d => d.type === 'LIGHT');
-        all.forEach(d => sendCommand(d.id, { on }, `Scene: ${on ? 'lights on' : 'all lights off'}`));
-    }
-    function sceneLockAll() {
-        const all = Object.values(devices).filter(d => d.type === 'DOOR_LOCK');
-        all.forEach(d => sendCommand(d.id, { locked: true }, `Scene: doors locked`));
-    }
-
-    // filters
+    // filters click
     document.getElementById('filters').addEventListener('click', e => {
         if (e.target.classList.contains('filter-pill')) {
             document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
@@ -536,7 +848,219 @@
         }
     });
 
-    // websocket
+    function openAddModal() {
+        document.getElementById('add-id').value = '';
+        document.getElementById('add-name').value = '';
+        document.getElementById('add-type').value = 'LIGHT';
+        document.getElementById('add-room').value = '';
+        document.getElementById('addModal').style.display = 'flex';
+    }
+    function closeAddModal() {
+        document.getElementById('addModal').style.display = 'none';
+    }
+
+    async function submitAddDevice() {
+        const id = document.getElementById('add-id').value.trim();
+        const name = document.getElementById('add-name').value.trim();
+        const type = document.getElementById('add-type').value;
+        const room = document.getElementById('add-room').value.trim();
+        if (!id) {
+            alert('Please enter device id');
+            return;
+        }
+        const resp = await fetch('/api/devices', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, name, type, room })
+        });
+        if (!resp.ok) {
+            alert('Could not create device (maybe id exists?)');
+        } else {
+            closeAddModal();
+            loadDevices();
+        }
+    }
+
+    // scene helpers
+    function sceneAllLights(on) {
+        Object.values(devices)
+            .filter(d => d.type === 'LIGHT')
+            .forEach(d => sendCommand(d.id, { on }, `Scene: lights ${on ? 'on' : 'off'}`));
+    }
+    function sceneLockAll() {
+        Object.values(devices)
+            .filter(d => d.type === 'DOOR_LOCK')
+            .forEach(d => sendCommand(d.id, { locked: true }, 'Scene: doors locked'));
+    }
+
+    function renderScenes() {
+        const box = document.getElementById('scenes-list');
+        box.innerHTML = '';
+        SCENES.forEach(scene => {
+            const row = document.createElement('div');
+            row.className = 'scene-card';
+            row.innerHTML = `
+        <div style="display:flex; gap:.5rem;">
+          <div class="scene-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="#e2e8f0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:500; font-size:.72rem;">${scene.name}</div>
+            <div class="scene-meta">${scene.description}</div>
+          </div>
+        </div>
+      `;
+            const btn = document.createElement('button');
+            btn.className = 'btn primary';
+            btn.textContent = 'Run';
+            btn.onclick = scene.run;
+            row.appendChild(btn);
+            box.appendChild(row);
+        });
+    }
+
+    function renderEnergy() {
+        const summaryBox = document.getElementById('energy-summary');
+        const tableBox = document.getElementById('energy-table');
+        if (!summaryBox || !tableBox) return;
+
+        const list = Object.values(devices);
+        let totalW = 0;
+        const rows = [];
+
+        list.forEach(d => {
+            let w = 0;
+            if (d.type === 'LIGHT') {
+                w = d.on ? 9 : 0;
+            } else if (d.type === 'THERMOSTAT') {
+                const heating = d.heatingOn || ((d.targetTemp ?? 0) > (d.currentTemp ?? 0));
+                w = heating ? 1200 : 30;
+            } else if (d.type === 'DOOR_LOCK') {
+                w = 2;
+            }
+            totalW += w;
+            rows.push({ name: d.name, room: d.room || '—', type: d.type, w });
+        });
+
+        summaryBox.innerHTML = `
+      <div>
+        <div style="font-size:.6rem; color:rgba(226,232,240,.45);">Total estimated</div>
+        <div style="font-size:1.25rem; font-weight:600">${totalW} W</div>
+      </div>
+      <div>
+        <div style="font-size:.6rem; color:rgba(226,232,240,.45);">Devices counted</div>
+        <div style="font-size:1.25rem; font-weight:600">${list.length}</div>
+      </div>
+    `;
+
+        tableBox.innerHTML = '';
+        rows.forEach(r => {
+            const row = document.createElement('div');
+            row.className = 'energy-row';
+            row.innerHTML = `
+        <div style="flex:1;">
+          <div>${r.name}</div>
+          <div style="font-size:.55rem; color:rgba(226,232,240,.35);">${r.room} • ${r.type}</div>
+          <div class="energy-bar" style="width:${Math.min((r.w / 12) * 10, 100)}%;"></div>
+        </div>
+        <div style="font-weight:600;">${r.w} W</div>
+      `;
+            tableBox.appendChild(row);
+        });
+    }
+
+    function renderRooms() {
+        const container = document.getElementById('rooms-container');
+        container.innerHTML = '';
+
+        const groups = {};
+        Object.values(devices).forEach(d => {
+            const room = d.room && d.room.trim() !== '' ? d.room : 'Unassigned';
+            if (!groups[room]) groups[room] = [];
+            groups[room].push(d);
+        });
+
+        Object.entries(groups).forEach(([room, devs]) => {
+            const card = document.createElement('div');
+            card.className = 'room-card';
+
+            const header = document.createElement('div');
+            header.className = 'room-card-header';
+            header.innerHTML = `
+        <div style="font-weight:600;">${room}</div>
+        <div class="badge">
+          <svg viewBox="0 0 24 24" width="12" height="12" stroke="#e2e8f0" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          ${devs.length} device${devs.length > 1 ? 's' : ''}
+        </div>
+      `;
+            card.appendChild(header);
+
+            devs.forEach(d => {
+                const line = document.createElement('div');
+                line.className = 'room-device-row';
+                line.innerHTML = `
+          <div>${d.name} <span style="font-size:.55rem; color:rgba(226,232,240,.35);">${d.type}</span></div>
+          <div style="color:rgba(226,232,240,.4);">${describeDevice(d)}</div>
+        `;
+                card.appendChild(line);
+            });
+
+            container.appendChild(card);
+        });
+    }
+
+    // navigation
+    document.querySelectorAll('#sidebar-nav .nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+            document.querySelectorAll('#sidebar-nav .nav-item').forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+            showView(item.dataset.view);
+        });
+    });
+
+    function showView(view) {
+        const views = ['dashboard', 'rooms', 'scenes', 'energy', 'events'];
+        views.forEach(v => {
+            document.getElementById('view-' + v).style.display = 'none';
+        });
+
+        document.getElementById('title').textContent = 'House overview';
+
+        switch (view) {
+            case 'rooms':
+                document.getElementById('view-rooms').style.display = 'block';
+                renderRooms();
+                document.getElementById('title').textContent = 'Rooms';
+                break;
+            case 'scenes':
+                document.getElementById('view-scenes').style.display = 'block';
+                renderScenes();
+                document.getElementById('title').textContent = 'Scenes';
+                break;
+            case 'energy':
+                document.getElementById('view-energy').style.display = 'block';
+                renderEnergy();
+                document.getElementById('title').textContent = 'Energy';
+                break;
+            case 'events':
+                document.getElementById('view-events').style.display = 'block';
+                loadActivity(true);
+                document.getElementById('title').textContent = 'Events';
+                break;
+            default:
+                document.getElementById('view-dashboard').style.display = 'grid';
+                document.getElementById('title').textContent = 'House overview';
+                break;
+        }
+    }
+
+    // websocket live updates
     function connectWs() {
         const socket = new SockJS('/ws');
         const stomp = Stomp.over(socket);
@@ -544,24 +1068,28 @@
         stomp.connect({}, () => {
             const wsEl = document.getElementById('ws-status');
             wsEl.textContent = 'live updates';
-            wsEl.style.background = 'rgba(34,197,94,.12)';
             stomp.subscribe('/topic/devices', msg => {
                 const d = JSON.parse(msg.body);
                 devices[d.id] = d;
                 renderDevices();
                 updateMetrics();
-                addActivity(`Device ${d.name} updated`);
+                loadActivity();
+                renderEnergy();
+                if (document.getElementById('view-rooms').style.display !== 'none') {
+                    renderRooms();
+                }
             });
         }, () => {
             const wsEl = document.getElementById('ws-status');
             wsEl.textContent = 'reconnecting…';
-            wsEl.style.background = 'rgba(248,113,113,.15)';
             setTimeout(connectWs, 5000);
         });
     }
 
+    // init
     loadDevices();
     connectWs();
+    showView('dashboard');
 </script>
 </body>
 </html>

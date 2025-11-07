@@ -1,9 +1,13 @@
 package com.example.smarthome.command;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
+@Getter
 public class DeviceCommand {
 
     public enum Status {
@@ -15,10 +19,12 @@ public class DeviceCommand {
 
     private String id;
     private String deviceId;
-    private String action;              // e.g. "SET_LIGHT", "SET_TEMP", "LOCK"
+    private String action;
     private Map<String, Object> payload;
+    @Setter
     private Status status;
     private Instant createdAt;
+    @Setter
     private String message;
 
     public DeviceCommand(String deviceId, String action, Map<String, Object> payload) {
@@ -30,16 +36,6 @@ public class DeviceCommand {
         this.createdAt = Instant.now();
     }
 
+    @SuppressWarnings("unused")
     public DeviceCommand() {}
-
-    // getters/setters...
-    public String getId() { return id; }
-    public String getDeviceId() { return deviceId; }
-    public String getAction() { return action; }
-    public Map<String, Object> getPayload() { return payload; }
-    public Status getStatus() { return status; }
-    public void setStatus(Status status) { this.status = status; }
-    public Instant getCreatedAt() { return createdAt; }
-    public String getMessage() { return message; }
-    public void setMessage(String message) { this.message = message; }
 }

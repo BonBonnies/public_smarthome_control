@@ -12,7 +12,7 @@ public class LightDevice extends Device {
     private boolean on = false;
     private int brightness = 100;
 
-    public LightDevice(String id, String name) {
-        super(id, name);
+    public LightDevice(String id, String name, String room) {
+        super(id, name, room);
     }
 }
