@@ -9,11 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: radial-gradient(circle at top, #111827 0%, #020617 45%, #000 100%);
-            --card: rgba(15, 23, 42, 0.55);
-            --surface: rgba(15,23,42,.45);
-            --muted: rgba(226, 232, 240, 0.55);
-            --accent: #38bdf8;
+            --bg: radial-gradient(circle at top, #0f172a 0%, #020617 55%, #000 100%);
+            --page: #020617;
+            --text: #e2e8f0;
+            --muted: rgba(148, 163, 184, .75);
+            --card: rgba(15, 23, 42, .35);
+            --card-solid: #0f172a;
+            --stroke: rgba(15, 23, 42, .35);
+            --accent: #6366f1;
+            --accent-soft: rgba(99, 102, 241, .15);
+            --accent-2: #0ea5e9;
+            --radius: .85rem;
         }
 
         * { box-sizing: border-box; }
@@ -23,133 +29,138 @@
             height: 100vh;
             display: flex;
             background: var(--bg);
-            color: #e2e8f0;
+            color: var(--text);
             font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
-        /* ========== SIDEBAR ========== */
+        /* light scrollbars on lists */
+        .device-section,
+        .activity-list {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(148,163,184,.25) transparent;
+        }
+        .device-section::-webkit-scrollbar,
+        .activity-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .device-section::-webkit-scrollbar-thumb,
+        .activity-list::-webkit-scrollbar-thumb {
+            background: rgba(148,163,184,.25);
+            border-radius: 999px;
+        }
+
+        /* ===== SIDEBAR ===== */
         .sidebar {
-            width: 220px;
-            border-right: 1px solid rgba(255,255,255,0.02);
-            background: rgba(2,6,23,0.25);
-            backdrop-filter: blur(14px);
-            padding: 1.25rem 0.9rem;
+            width: 230px;
+            border-right: 1px solid rgba(15,23,42,.35);
+            background: rgba(2,6,23,.7);
+            backdrop-filter: blur(16px);
+            padding: 1.05rem .9rem;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 1rem;
         }
         .brand {
             display: flex;
             align-items: center;
-            gap: .7rem;
-            font-weight: 600;
-            font-size: 1.05rem;
+            gap: .6rem;
         }
-        .brand-badge {
-            position: relative;
-            width: 30px;
-            height: 30px;
-            border-radius: 12px;
-            background: rgba(15,23,42,.15);
-            display: grid;
-            place-items: center;
-        }
-        .brand-badge::before {
-            content: "";
-            position: absolute;
-            inset: -1px;
-            border-radius: 12px;
-            background:
-                    linear-gradient(180deg, rgba(224, 242, 254, 0.7), rgba(59, 130, 246, 0.25) 60%) border-box,
-                    #000 content-box;
-            -webkit-background-clip: content-box, border-box;
-            background-clip: content-box, border-box;
-            opacity: .6;
-            pointer-events: none;
-        }
-        .brand-glyph {
-            width: 20px;
-            height: 20px;
-            stroke: #e6f6ff;
-            stroke-width: 1.8;
-            fill: none;
-            opacity: .95;
-        }
-        .brand-text { line-height: 1.05; }
-        .brand-title .accent {
-            background: linear-gradient(90deg, #8be9ff, #3abff8 35%, #60a5fa 80%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .brand-sub {
-            font-size: .58rem;
-            color: rgba(226,232,240,.38);
-            margin-top: .12rem;
-        }
-        .sidebar-divider {
-            height:1px;
-            background: linear-gradient(90deg, rgba(255,255,255,0), rgba(148,163,184,.12), rgba(255,255,255,0));
-        }
-        .nav-group { display: flex; flex-direction: column; gap: .35rem; }
-        .nav-item {
-            font-size: 0.74rem;
-            color: rgba(226,232,240,0.62);
-            padding: 0.45rem .55rem;
-            border-radius: .6rem;
-            cursor: pointer;
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 1rem;
+            background: radial-gradient(circle at 0% 0%, #6366f1 0%, #0ea5e9 55%, #0f172a 100%);
             display: flex;
             align-items: center;
-            gap: .5rem;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(99,102,241,.35);
+        }
+        .brand-text {
+            line-height: 1.05;
+        }
+        .brand-title {
+            font-size: .78rem;
+            font-weight: 600;
+        }
+        .brand-title .accent {
+            color: #cbd5f5;
+        }
+        .brand-sub {
+            font-size: .55rem;
+            color: rgba(226,232,240,.35);
+        }
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(15,23,42,.6);
+            margin-top: .1rem;
+        }
+
+        .nav-group { display: flex; flex-direction: column; gap: .32rem; }
+        .nav-item {
+            display: flex;
+            gap: .55rem;
+            align-items: center;
+            padding: .42rem .55rem;
+            border-radius: .6rem;
+            font-size: .7rem;
+            color: rgba(226,232,240,.55);
+            cursor: pointer;
+            transition: .12s ease-out;
+            border: 1px solid transparent;
         }
         .nav-item svg {
             width: 15px; height: 15px;
-            stroke: rgba(226,232,240,0.5);
+            stroke: currentColor;
         }
-        .nav-item.active, .nav-item:hover {
-            background: rgba(148,163,184,.1);
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(99,102,241,.15);
+            border-color: rgba(99,102,241,.4);
             color: #fff;
         }
-        .nav-item.active svg, .nav-item:hover svg {
-            stroke: #fff;
+
+        /* ===== MAIN LAYOUT ===== */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
         }
 
-        /* ========== MAIN / TOPBAR ========== */
-        .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: .85rem 1.15rem;
-            border-bottom: 1px solid rgba(255, 255, 255, .03);
-            backdrop-filter: blur(12px);
+            padding: .65rem 1.1rem;
+            border-bottom: 1px solid rgba(15,23,42,.3);
+            background: rgba(2,6,23,.55);
+            backdrop-filter: blur(10px);
         }
-        .title-block h1 { margin: 0; font-size: 1.02rem; }
-        .title-block p { margin: .25rem 0 0; font-size: .68rem; color: var(--muted); }
+        .title-block h1 { margin: 0; font-size: 1rem; }
+        .title-block p { margin: .25rem 0 0; font-size: .62rem; color: rgba(203,213,225,.55); }
         .status-pill {
-            font-size: .62rem;
-            padding: 0.35rem .6rem;
+            font-size: .57rem;
+            padding: .34rem .7rem;
             border-radius: 999px;
-            background: rgba(34,197,94,.12);
-            border: 1px solid rgba(34,197,94,.3);
+            background: rgba(34,197,94,.15);
+            border: 1px solid rgba(34,197,94,.35);
         }
 
-        /* ========== LAYOUT ========== */
         .layout {
             display: grid;
-            grid-template-columns: 1.4fr 0.75fr;
+            grid-template-columns: minmax(0, 1.45fr) minmax(260px, .7fr);
             gap: 1rem;
-            height: calc(100vh - 58px);
-            padding: 1rem 1.15rem 1.1rem;
+            height: calc(100vh - 54px);
+            padding: 1rem 1.1rem 1.15rem;
             overflow: hidden;
         }
-        .left-col { display: flex; flex-direction: column; gap: 0.75rem; overflow: hidden; }
+        .left-col { display: flex; flex-direction: column; gap: .75rem; overflow: hidden; }
         .right-col { display: flex; flex-direction: column; gap: .75rem; overflow: hidden; }
 
-        /* ========== REUSABLE ========== */
+        /* ===== COMMON UI ===== */
         .section-title {
-            font-size: .7rem;
-            color: var(--muted);
+            font-size: .68rem;
+            color: rgba(148,163,184,.85);
             text-transform: uppercase;
             letter-spacing: .08em;
             margin-bottom: .4rem;
@@ -159,103 +170,124 @@
             gap: .5rem;
         }
         .btn {
-            border: none;
-            background: rgba(148,163,184,.12);
+            border: 1px solid rgba(148,163,184,.12);
+            background: rgba(15,23,42,.25);
             border-radius: .5rem;
-            font-size: .62rem;
-            padding: .35rem .5rem;
+            font-size: .6rem;
+            padding: .35rem .55rem;
             color: #e2e8f0;
             cursor: pointer;
         }
         .btn.primary {
-            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            background: linear-gradient(130deg, #6366f1 0%, #0ea5e9 100%);
+            border: none;
         }
         .add-btn {
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            font-size: .6rem;
-            padding: .25rem .55rem;
+            background: rgba(99,102,241,.14);
+            border: 1px solid rgba(99,102,241,.45);
+            font-size: .58rem;
+            padding: .23rem .55rem;
             border-radius: .55rem;
             cursor: pointer;
+            color: #e2e8f0;
         }
 
-        /* ========== QUICK SCENES (top) ========== */
-        .quick-actions { display: flex; gap: .55rem; flex-wrap: wrap; }
+        /* ===== QUICK SCENES ===== */
+        .quick-actions {
+            display: flex;
+            gap: .55rem;
+            flex-wrap: wrap;
+        }
         .scene-btn {
-            background: radial-gradient(circle at top, rgba(15,23,42,.5), rgba(15,23,42,.15));
-            border: 1px solid rgba(148,163,184,.08);
-            border-radius: .7rem;
-            padding: .45rem .65rem .45rem .55rem;
+            background: rgba(15,23,42,.35);
+            border: 1px solid rgba(15,23,42,.35);
+            border-radius: .65rem;
+            padding: .48rem .6rem .48rem .55rem;
             display: flex;
             align-items: center;
-            gap: .4rem;
-            font-size: .67rem;
+            gap: .45rem;
+            font-size: .64rem;
             cursor: pointer;
         }
         .icon-square {
-            width: 23px; height: 23px; border-radius: .55rem;
-            background: rgba(56,189,248,.13);
-            display: grid; place-items: center;
-            font-size: .7rem;
+            width: 24px;
+            height: 24px;
+            border-radius: .65rem;
+            background: rgba(99,102,241,.2);
+            display: grid;
+            place-items: center;
         }
 
-        /* ========== DEVICE LIST ========== */
+        /* ===== DEVICE LIST ===== */
         .device-section { flex: 1; overflow-y: auto; }
         .filters { display: flex; gap: .35rem; }
         .filter-pill {
-            background: rgba(15,23,42,.2);
-            border: 1px solid rgba(148,163,184,.05);
-            padding: .22rem .5rem;
+            background: rgba(15,23,42,.15);
+            border: 1px solid rgba(148,163,184,.04);
+            padding: .2rem .55rem;
             border-radius: 999px;
-            font-size: .6rem;
+            font-size: .58rem;
             cursor: pointer;
-            color: rgba(226,232,240,0.6);
+            color: rgba(226,232,240,0.55);
         }
         .filter-pill.active {
-            background: rgba(56,189,248,.25);
-            border-color: rgba(56,189,248,.35);
+            background: rgba(99,102,241,.15);
+            border-color: rgba(99,102,241,.5);
             color: #fff;
         }
+
         .device-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: .7rem;
+            gap: .75rem;
         }
 
         .device-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: .25rem;
-            gap: .3rem;
+            margin-bottom: .4rem;
+            gap: .4rem;
         }
-        .device-name { font-weight: 500; font-size: .78rem; }
+        .device-name { font-weight: 500; font-size: .75rem; }
         .device-type {
-            font-size: .55rem;
-            background: rgba(148,163,184,.15);
-            border: 1px solid rgba(148,163,184,.2);
-            border-radius: 999px;
-            padding: .12rem .45rem;
+            font-size: .53rem;
+            background: rgba(15,23,42,.3);
+            border: 1px solid rgba(148,163,184,.24);
+            border-radius: .55rem;
+            padding: .15rem .45rem;
             text-transform: uppercase;
+            letter-spacing: .02em;
         }
         .device-status {
-            display: flex; gap: .3rem; align-items: center;
-            font-size: .65rem; margin-bottom: .4rem;
+            display: flex;
+            gap: .35rem;
+            align-items: center;
+            font-size: .62rem;
+            margin-bottom: .5rem;
+            color: rgba(226,232,240,.7);
         }
-        .status-dot { width: 6px; height: 6px; border-radius: 999px; }
-        .actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+        }
+        .actions {
+            display: flex;
+            gap: .4rem;
+            flex-wrap: wrap;
+        }
 
-        /* ========== RIGHT PANELS ========== */
+        /* ===== RIGHT PANELS ===== */
         .panel {
-            background: var(--card);
-            border: 1px solid rgba(148,163,184,.04);
+            background: rgba(15,23,42,.35);
+            border: 1px solid rgba(148,163,184,.03);
             border-radius: .85rem;
             padding: .75rem .8rem .75rem;
-            backdrop-filter: blur(10px);
         }
         .activity-list {
             margin-top: .4rem;
-            max-height: 250px;
+            max-height: 260px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -263,14 +295,62 @@
         }
 
         .activity-dot {
-            width: 26px; height: 26px; border-radius: .7rem;
-            background: rgba(56,189,248,.15);
-            display: grid; place-items: center;
+            width: 26px;
+            height: 26px;
+            border-radius: .7rem;
+            background: rgba(99,102,241,.15);
+            border: 1px solid rgba(99,102,241,.28);
+            display: grid;
+            place-items: center;
             font-size: .7rem;
         }
-        .activity-body { font-size: .63rem; }
+        .activity-body { font-size: .6rem; }
 
-        /* ========== MODAL ========== */
+        /* ===== ROOMS ===== */
+
+        .badge {
+            background: rgba(15,23,42,.45);
+            border: 1px solid rgba(148,163,184,.2);
+            border-radius: 999px;
+            font-size: .53rem;
+            padding: .1rem .5rem;
+            display: inline-flex;
+            gap: .25rem;
+            align-items: center;
+        }
+
+        /* ===== SCENES ===== */
+        .scene-icon {
+            width: 30px; height: 30px;
+            border-radius: .7rem;
+            background: rgba(99,102,241,.16);
+            display:grid; place-items:center;
+        }
+        .scene-meta { font-size:.58rem; color:rgba(226,232,240,.45); }
+
+        /* ===== ENERGY ===== */
+        .energy-bar {
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(99,102,241,.85), rgba(14,165,233,0));
+            margin-top:.2rem;
+        }
+
+        /* ===== EVENTS ===== */
+        .event-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: .7rem;
+            background: rgba(15,23,42,.35);
+            display: grid;
+            place-items: center;
+        }
+        .event-dot svg {
+            width: 16px; height: 16px;
+            stroke: rgba(226,232,240,.7);
+        }
+
+        /* ===== MODAL ===== */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -294,16 +374,16 @@
             margin-bottom: .6rem;
         }
         .field label {
-            font-size: .65rem;
-            color: rgba(226,232,240,.8);
+            font-size: .63rem;
+            color: rgba(226,232,240,.75);
         }
         .field input, .field select {
-            background: rgba(15,23,42,.35);
-            border: 1px solid rgba(148,163,184,.25);
+            background: rgba(15,23,42,.3);
+            border: 1px solid rgba(148,163,184,.23);
             border-radius: .5rem;
             padding: .38rem .45rem;
             color: #fff;
-            font-size: .65rem;
+            font-size: .63rem;
         }
         .modal-actions {
             display: flex;
@@ -312,51 +392,6 @@
             margin-top: .3rem;
         }
 
-        /* ========== ROOMS VIEW ========== */
-
-        .badge {
-            background: rgba(148,163,184,.1);
-            border: 1px solid rgba(148,163,184,.05);
-            border-radius: 999px;
-            font-size: .55rem;
-            padding: .15rem .5rem;
-            display: inline-flex;
-            align-items: center;
-            gap: .25rem;
-        }
-
-        /* ========== SCENES VIEW ========== */
-        .scene-icon {
-            width: 30px; height: 30px;
-            border-radius: .7rem;
-            background: radial-gradient(circle at top, rgba(56,189,248,.35), rgba(15,23,42,0));
-            display:grid; place-items:center;
-        }
-        .scene-meta { font-size:.6rem; color:rgba(226,232,240,.45); }
-
-        /* ========== ENERGY VIEW ========== */
-        .energy-bar {
-            height: 3px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, rgba(56,189,248,.85), rgba(14,165,233,0));
-            margin-top:.2rem;
-        }
-
-        /* ========== EVENTS VIEW ========== */
-        .event-dot {
-            width: 26px;
-            height: 26px;
-            border-radius: .7rem;
-            background: rgba(15,23,42,.3);
-            display: grid;
-            place-items: center;
-        }
-        .event-dot svg {
-            width: 16px; height: 16px;
-            stroke: rgba(226,232,240,.7);
-        }
-
-        /* ========== RESPONSIVE ========== */
         @media (max-width: 1024px) {
             .layout { grid-template-columns: 1fr; height: auto; }
             .sidebar { display: none; }
@@ -369,16 +404,10 @@
 <body>
 <aside class="sidebar">
     <div class="brand">
-        <div class="brand-badge">
-            <svg class="brand-glyph" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4.5 9.2a12 12 0 0 1 15 0"></path>
-                <path d="M7.8 12.3a7.5 7.5 0 0 1 8.4 0"></path>
-                <path d="M12 17h.01"></path>
-            </svg>
-        </div>
+        <div class="brand-mark">SH</div>
         <div class="brand-text">
-            <div class="brand-title">Smart <span class="accent">Home</span></div>
-            <div class="brand-sub">Home IoT simulator</div>
+            <div class="brand-title">Smart<span class="accent">Home</span></div>
+            <div class="brand-sub">Control panel</div>
         </div>
     </div>
     <div class="sidebar-divider"></div>
@@ -442,7 +471,7 @@
             <div class="quick-actions">
                 <div class="scene-btn" onclick="sceneAllLights(false)">
                     <div class="icon-square">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="#e2e8f0" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="#e2e8f0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                         </svg>
                     </div>
@@ -453,7 +482,7 @@
                 </div>
                 <div class="scene-btn" onclick="sceneAllLights(true)">
                     <div class="icon-square" style="background:rgba(250,204,21,.16)">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="#fde68a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="#fde68a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="4"></circle>
                             <path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.364 6.364-1.414-1.414M8.05 8.05 6.636 6.636m10.728 0-1.414 1.414M8.05 15.95l-1.414 1.414"></path>
                         </svg>
@@ -464,8 +493,8 @@
                     </div>
                 </div>
                 <div class="scene-btn" onclick="sceneLockAll()">
-                    <div class="icon-square" style="background:rgba(248,113,113,.13)">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="#fecaca" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <div class="icon-square" style="background:rgba(248,113,113,.12)">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="#fecaca" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="3" y="11" width="18" height="11" rx="2"></rect>
                             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                         </svg>
@@ -502,18 +531,18 @@
                 <div style="display:flex; gap:.6rem; flex-wrap:wrap;">
                     <div>
                         <div style="font-size:.62rem; color:var(--muted)">Active devices</div>
-                        <div style="font-size:1.2rem; font-weight:600" id="metric-devices">0</div>
+                        <div style="font-size:1.08rem; font-weight:600" id="metric-devices">0</div>
                     </div>
                     <div>
                         <div style="font-size:.62rem; color:var(--muted)">Lights on</div>
-                        <div style="font-size:1.2rem; font-weight:600" id="metric-lights">0/0</div>
+                        <div style="font-size:1.08rem; font-weight:600" id="metric-lights">0/0</div>
                     </div>
                     <div>
                         <div style="font-size:.62rem; color:var(--muted)">Doors locked</div>
-                        <div style="font-size:1.2rem; font-weight:600" id="metric-doors">0/0</div>
+                        <div style="font-size:1.08rem; font-weight:600" id="metric-doors">0/0</div>
                     </div>
                 </div>
-                <p style="font-size:.6rem; color:rgba(226,232,240,.4); margin-top:.5rem;">
+                <p style="font-size:.57rem; color:rgba(226,232,240,.45); margin-top:.5rem;">
                     Estimated load is a mock value for demo purposes.
                 </p>
             </div>
@@ -527,7 +556,7 @@
     </div>
 
     <!-- ROOMS VIEW -->
-    <div id="view-rooms" style="display:none; padding:1rem 1.15rem 1.1rem;">
+    <div id="view-rooms" style="display:none; padding:1rem 1.1rem 1.1rem;">
         <div class="section-title">
             <span>Rooms overview</span>
             <span style="font-size:.6rem; color:rgba(226,232,240,.35);">Based on device.room</span>
@@ -536,7 +565,7 @@
     </div>
 
     <!-- SCENES VIEW -->
-    <div id="view-scenes" style="display:none; padding:1rem 1.15rem 1.1rem;">
+    <div id="view-scenes" style="display:none; padding:1rem 1.1rem 1.1rem;">
         <div class="section-title">
             <span>Scenes</span>
             <span style="font-size:.6rem; color:rgba(226,232,240,.35);">Quick automations</span>
@@ -545,17 +574,17 @@
     </div>
 
     <!-- ENERGY VIEW -->
-    <div id="view-energy" style="display:none; padding:1rem 1.15rem 1.1rem;">
+    <div id="view-energy" style="display:none; padding:1rem 1.1rem 1.1rem;">
         <div class="section-title">
             <span>Energy</span>
             <span style="font-size:.6rem; color:rgba(226,232,240,.35);">Estimated</span>
         </div>
         <div id="energy-summary" style="display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:.6rem;"></div>
-        <div id="energy-table" style="background:rgba(15,23,42,.25); border:1px solid rgba(148,163,184,.03); border-radius:.6rem; overflow:hidden;"></div>
+        <div id="energy-table" style="border-radius:.6rem; overflow:hidden;"></div>
     </div>
 
     <!-- EVENTS VIEW -->
-    <div id="view-events" style="display:none; padding:1rem 1.15rem 1.1rem;">
+    <div id="view-events" style="display:none; padding:1rem 1.1rem 1.1rem;">
         <div class="section-title">
             <span>Events</span>
             <button class="btn" onclick="loadActivity(true)">Refresh</button>
@@ -567,7 +596,7 @@
 <!-- Add device modal -->
 <div id="addModal" class="modal-backdrop">
     <div class="modal">
-        <h2 style="font-size:.85rem; margin-bottom:.5rem;">Add device</h2>
+        <h2 style="font-size:.82rem; margin-bottom:.5rem;">Add device</h2>
         <div class="field">
             <label for="add-id">Device ID</label>
             <input id="add-id" placeholder="kitchen-light">
@@ -596,7 +625,6 @@
 </div>
 
 <script>
-    // shared state
     let devices = {};
     let activeFilter = 'all';
 
@@ -649,7 +677,7 @@
         list.forEach(d => devices[d.id] = d);
         renderDevices();
         updateMetrics();
-        document.getElementById('summary').textContent = `${list.length} devices connected`;
+        document.getElementById('summary').textContent = list.length + ' devices connected';
         loadActivity();
         renderEnergy();
     }
@@ -698,7 +726,7 @@
                 });
             }
         } catch (e) {
-            // ignore for now
+            // ignore
         }
     }
 
@@ -726,7 +754,7 @@
       <div class="device-top">
         <div>
           <div class="device-name">${d.name}</div>
-          <div style="font-size:.55rem; color:rgba(226,232,240,.3);">${d.room || ''}</div>
+          <div style="font-size:.53rem; color:rgba(226,232,240,.3);">${d.room || ''}</div>
         </div>
         <div class="device-type">${d.type}</div>
       </div>
@@ -743,7 +771,7 @@
             const btn = document.createElement('button');
             btn.className = 'btn primary';
             btn.textContent = d.on ? 'Turn off' : 'Turn on';
-            btn.onclick = () => sendCommand(d.id, { on: !d.on }, `${d.name} ${!d.on ? 'on' : 'off'}`);
+            btn.onclick = () => sendCommand(d.id, { on: !d.on }, d.name + ' ' + (!d.on ? 'on' : 'off'));
             actions.appendChild(btn);
         } else if (d.type === 'THERMOSTAT') {
             const input = document.createElement('input');
@@ -758,7 +786,7 @@
             btn.textContent = 'Set';
             btn.onclick = () => {
                 const val = parseFloat(document.getElementById('target-' + d.id).value);
-                sendCommand(d.id, { targetTemp: val }, `${d.name} target → ${val}°C`);
+                sendCommand(d.id, { targetTemp: val }, d.name + ' target → ' + val + '°C');
             };
             actions.appendChild(input);
             actions.appendChild(btn);
@@ -766,7 +794,7 @@
             const btn = document.createElement('button');
             btn.className = 'btn primary';
             btn.textContent = d.locked ? 'Unlock' : 'Lock';
-            btn.onclick = () => sendCommand(d.id, { locked: !d.locked }, `${d.name} ${!d.locked ? 'unlocked' : 'locked'}`);
+            btn.onclick = () => sendCommand(d.id, { locked: !d.locked }, d.name + ' ' + (!d.locked ? 'unlocked' : 'locked'));
             actions.appendChild(btn);
         }
 
@@ -782,8 +810,8 @@
     }
 
     async function deleteDevice(id, name) {
-        if (!confirm(`Delete device "${name}"?`)) return;
-        const resp = await fetch(`/api/devices/${id}`, { method: 'DELETE' });
+        if (!confirm('Delete device "' + name + '"?')) return;
+        const resp = await fetch('/api/devices/' + id, { method: 'DELETE' });
         if (!resp.ok && resp.status !== 204) {
             alert('Could not delete device.');
             return;
@@ -800,11 +828,11 @@
 
     function describeDevice(d) {
         if (d.type === 'LIGHT') {
-            return d.on ? `On • ${d.brightness ?? 100}%` : 'Off';
+            return d.on ? 'On • ' + (d.brightness ?? 100) + '%' : 'Off';
         } else if (d.type === 'THERMOSTAT') {
             const now = d.currentTemp != null ? d.currentTemp.toFixed(1) : '—';
             const target = d.targetTemp != null ? d.targetTemp.toFixed(1) : '—';
-            return `Now ${now}°C • Target ${target}°C ${d.heatingOn ? '• Heating' : ''}`;
+            return 'Now ' + now + '°C • Target ' + target + '°C ' + (d.heatingOn ? '• Heating' : '');
         } else if (d.type === 'DOOR_LOCK') {
             return d.locked ? 'Locked' : 'Unlocked';
         }
@@ -812,7 +840,7 @@
     }
 
     async function sendCommand(id, payload, activityText) {
-        await fetch(`/api/devices/${id}/commands`, {
+        await fetch('/api/devices/' + id + '/commands', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -830,18 +858,17 @@
         const lights = list.filter(d => d.type === 'LIGHT');
         const lightsOn = lights.filter(l => l.on).length;
         document.getElementById('metric-lights').textContent =
-            lights.length ? `${lightsOn}/${lights.length}` : '0/0';
+            lights.length ? (lightsOn + '/' + lights.length) : '0/0';
 
         const doors = list.filter(d => d.type === 'DOOR_LOCK');
         const locked = doors.filter(d => d.locked).length;
         document.getElementById('metric-doors').textContent =
-            doors.length ? `${locked}/${doors.length}` : '0/0';
+            doors.length ? (locked + '/' + doors.length) : '0/0';
     }
 
-    // filters click
-    document.getElementById('filters').addEventListener('click', e => {
+    document.getElementById('filters').addEventListener('click', function (e) {
         if (e.target.classList.contains('filter-pill')) {
-            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('active'); });
             e.target.classList.add('active');
             activeFilter = e.target.dataset.filter;
             renderDevices();
@@ -871,7 +898,7 @@
         const resp = await fetch('/api/devices', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ id, name, type, room })
+            body: JSON.stringify({ id: id, name: name, type: type, room: room })
         });
         if (!resp.ok) {
             alert('Could not create device (maybe id exists?)');
@@ -881,11 +908,10 @@
         }
     }
 
-    // scene helpers
     function sceneAllLights(on) {
         Object.values(devices)
             .filter(d => d.type === 'LIGHT')
-            .forEach(d => sendCommand(d.id, { on }, `Scene: lights ${on ? 'on' : 'off'}`));
+            .forEach(d => sendCommand(d.id, { on: on }, 'Scene: lights ' + (on ? 'on' : 'off')));
     }
     function sceneLockAll() {
         Object.values(devices)
@@ -909,7 +935,7 @@
             </svg>
           </div>
           <div>
-            <div style="font-weight:500; font-size:.72rem;">${scene.name}</div>
+            <div style="font-weight:500; font-size:.7rem;">${scene.name}</div>
             <div class="scene-meta">${scene.description}</div>
           </div>
         </div>
@@ -943,7 +969,7 @@
                 w = 2;
             }
             totalW += w;
-            rows.push({ name: d.name, room: d.room || '—', type: d.type, w });
+            rows.push({ name: d.name, room: d.room || '—', type: d.type, w: w });
         });
 
         summaryBox.innerHTML = `
@@ -1015,7 +1041,6 @@
         });
     }
 
-    // navigation
     document.querySelectorAll('#sidebar-nav .nav-item').forEach(item => {
         item.addEventListener('click', () => {
             document.querySelectorAll('#sidebar-nav .nav-item').forEach(i => i.classList.remove('active'));
@@ -1060,7 +1085,6 @@
         }
     }
 
-    // websocket live updates
     function connectWs() {
         const socket = new SockJS('/ws');
         const stomp = Stomp.over(socket);
@@ -1086,7 +1110,6 @@
         });
     }
 
-    // init
     loadDevices();
     connectWs();
     showView('dashboard');
