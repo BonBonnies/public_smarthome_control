@@ -30,7 +30,6 @@ class DeviceSimulatorTest {
     @Autowired
     DeviceSimulator simulator;
 
-    // new Spring Boot 3.2+ style mock override
     @MockitoBean
     FakeHardwareAdapter hardware;
 
@@ -39,7 +38,6 @@ class DeviceSimulatorTest {
 
     @BeforeEach
     void setUp() {
-        // make sure the device the test uses actually exists
         deviceService.save(new LightDevice("sim-light", "Sim Light", "Lab"));
     }
 

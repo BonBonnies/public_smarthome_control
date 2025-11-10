@@ -16,7 +16,6 @@ class DeviceCommandTest {
 
         DeviceCommand cmd = new DeviceCommand("light-1", "TURN_ON", payload);
 
-        // id should be generated
         assertNotNull(cmd.getId(), "id should be generated");
 
         assertEquals("light-1", cmd.getDeviceId());
@@ -25,7 +24,6 @@ class DeviceCommandTest {
         assertEquals(DeviceCommand.Status.PENDING, cmd.getStatus());
         assertNotNull(cmd.getCreatedAt());
 
-        // createdAt should not be in the future
         assertFalse(cmd.getCreatedAt().isAfter(Instant.now()), "createdAt should be <= now");
     }
 }

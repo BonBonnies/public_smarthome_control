@@ -12,7 +12,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class DeviceCommandJsonTest {
 
-    // this is the ONLY mapper we use in this test
     private static final ObjectMapper MAPPER = new ObjectMapper()
             .registerModule(new JavaTimeModule())
             .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);

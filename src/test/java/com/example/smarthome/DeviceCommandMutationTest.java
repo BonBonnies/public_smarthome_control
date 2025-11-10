@@ -22,7 +22,6 @@ class DeviceCommandMutationTest {
 
     @Test
     void noArgConstructor_is_kept_for_deserialization() {
-        // we don't use it directly in app code, but it must exist
         var cmd = new DeviceCommand();
         cmd.setStatus(DeviceCommand.Status.FAILED);
         cmd.setMessage("this came from JSON");
